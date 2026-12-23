@@ -80,7 +80,26 @@ SOFTWARE.
   font-weight:700;display:none}
 `.replace(/\n\s*/g,""),document.head.appendChild(e)}();let r=document.createElement("div");r.className=`${b}-root`,r.style.display="none";let i=document.createElement("button");i.className=`${b}-fab`,i.type="button",i.title="VK Bridge Log",i.textContent="\uD83E\uDEB5";let a=document.createElement("span");a.className=`${b}-fab-badge`,a.textContent="0",i.append(a);let d=document.createElement("div");d.className=`${b}-head`;let l=document.createElement("span");l.className=`${b}-title`,l.textContent="VK Bridge Log";let p=document.createElement("span");p.className=`${b}-count`,p.textContent="0";let s=document.createElement("input");s.className=`${b}-filter`,s.type="text",s.placeholder="filter…",s.value="";let c=document.createElement("button");c.className=`${b}-btn`,c.type="button",c.textContent="export";let u=document.createElement("button");u.className=`${b}-btn`,u.type="button";let f=document.createElement("button");f.className=`${b}-btn`,f.type="button",f.textContent="clear";let S=document.createElement("button");S.className=`${b}-btn`,S.type="button",S.textContent="\xd7";let A=document.createElement("button");A.className=`${b}-btn`,A.type="button",A.textContent="exec",A.title="Execute a method with custom params";let $=document.createElement("div");$.className=`${b}-exec`,$.style.display="none";let W=document.createElement("input");W.className=`${b}-exec-method`,W.type="text",W.placeholder="VKWebAppGetUserInfo",W.autocomplete="off",W.setAttribute("list",v);let V=document.createElement("datalist");V.id=v;let K=document.createElement("textarea");K.className=`${b}-exec-params`,K.placeholder='{"key": "value"}',K.rows=4,K.spellcheck=!1;let C=document.createElement("div");C.className=`${b}-exec-row`;let E=document.createElement("span");E.className=`${b}-exec-error`;let k=document.createElement("button");function N(e){E.textContent=e}function L(){let e=W.value.trim();if(!e)return void N("method is required");let n=function(e){let t,n=e.trim();if(""===n)return{ok:!0,value:{}};try{t=JSON.parse(n)}catch(e){return{ok:!1,error:e instanceof Error?e.message:"Invalid JSON"}}return"object"!=typeof t||null===t||Array.isArray(t)?{ok:!1,error:"Params must be a JSON object"}:{ok:!0,value:t}}(K.value);n.ok?(N(""),t?.(e,n.value)):N(n.error)}function I(e){"Enter"===e.key&&(e.metaKey||e.ctrlKey)&&(e.preventDefault(),L())}k.className=`${b}-btn`,k.type="button",k.textContent="send",C.append(E,k),$.append(W,V,K,C),A.addEventListener("click",function(){if("none"!==$.style.display){$.style.display="none";return}V.replaceChildren(...(function(e){let t=new Set;for(let n of e)n.method&&t.add(n.method);return[...t].sort()})(e.all()).map(e=>{let t=document.createElement("option");return t.value=e,t})),$.style.display="flex",W.focus()}),k.addEventListener("click",L),W.addEventListener("keydown",I),K.addEventListener("keydown",I),t?d.append(l,p,s,A,u,c,f,S):d.append(l,p,s,u,c,f,S);let M=document.createElement("div");M.className=`${b}-list`,r.append(d,$,M);let _=!1,z=!1,B=!1,P={expanded:new Set,prettyIds:new Set,newestFirst:!0,filterQuery:""},O=0;function q(n,o){return function(e,t,n,o,r,i){let a=document.createElement("div");a.className=i?`${b}-child-row`:`${b}-row`;let d=document.createElement("span");d.className=`${b}-dir ${b}-dir-${r.dir}`,d.textContent="out"===r.dir?"↑":"↓";let l=document.createElement("div");l.className=`${b}-body`;let p=document.createElement("div");p.className=`${b}-method`,p.textContent=r.method;let s=document.createElement("div");if(s.className=`${b}-meta`,s.textContent=h(r.ts)+(r.requestId?` \xb7 #${r.requestId}`:""),l.append(p,s),t.expanded.has(r.id)){let e=document.createElement("div");e.className=`${b}-data`,e.textContent=function(e,t){try{if(void 0===e.data)return"";return t?JSON.stringify(e.data,null,2):JSON.stringify(e.data)}catch{return String(e.data)}}(r,t.prettyIds.has(r.id)),l.appendChild(e)}l.addEventListener("click",()=>{t.expanded.has(r.id)?t.expanded.delete(r.id):t.expanded.add(r.id),o()});let c=document.createElement("button");if(c.className=`${b}-btn ${b}-copy`,c.type="button",c.textContent="pretty",c.addEventListener("click",e=>{e.stopPropagation(),t.prettyIds.has(r.id)?t.prettyIds.delete(r.id):(t.prettyIds.add(r.id),t.expanded.add(r.id)),o()}),a.append(d,l,c),"out"===r.dir&&n){let e=document.createElement("button");e.className=`${b}-btn ${b}-copy`,e.type="button",e.textContent="send",e.addEventListener("click",e=>{e.stopPropagation(),n(r.method,function(e){if(e&&"object"==typeof e){let{request_id:t,...n}=e;return n}return{}}(r.data))}),a.append(e)}let u=document.createElement("button");return u.className=`${b}-btn ${b}-copy`,u.type="button",u.textContent="copy",u.addEventListener("click",t=>{t.stopPropagation(),m(e.serialize([r]))}),a.append(u),a}(e,P,t,G,n,o)}function G(){var t;let n=e.all();p.textContent=String(n.length);let o=(t=O,Math.max(0,(n.length>0?n[n.length-1].id:0)-t));o>0?(a.textContent=String(o),a.style.display="block"):a.style.display="none";let r=P.filterQuery.trim().toLowerCase(),i=function(e){let t=new Map,n=[],o=[];for(let n of e)if(null!=n.requestId){let e=String(n.requestId),r=t.get(e);r||(r=[],t.set(e,r),o.push(e)),r.push(n)}else{let e=`__s_${n.id}`;t.set(e,[n]),o.push(e)}for(let e of o){let o=t.get(e);o&&n.push({key:o[0].id,items:o})}return n}(n.filter(e=>g(e)&&(!r||y(e,r))).slice(-200));if(P.newestFirst&&i.reverse(),M.replaceChildren(),0===i.length){let e=document.createElement("div");e.className=`${b}-empty`,e.textContent=P.filterQuery?"no matches":"no messages yet",M.appendChild(e);return}for(let t of i){let n=t.items.length>1,o=t.items[0];if(!n){M.appendChild(q(o,!1));continue}let r=document.createElement("div");r.className=`${b}-row`;let i=document.createElement("span");i.className=`${b}-caret`,i.textContent=P.expanded.has(t.key)?"▾":"▸";let a=document.createElement("div");a.className=`${b}-body`;let d=document.createElement("div");d.className=`${b}-method`,d.textContent=o.method;let l=document.createElement("div");l.className=`${b}-meta`;let p=o.requestId,s=t.items.map(e=>"out"===e.dir?"↑":"↓").join(" ");l.textContent=`${h(o.ts)} \xb7 #${p} \xb7 ${s}`,a.append(d,l);let c=document.createElement("button");c.className=`${b}-btn ${b}-copy`,c.type="button",c.textContent="copy",c.addEventListener("click",n=>{n.stopPropagation(),m(e.serialize(t.items))}),r.append(i,a,c);let u=()=>{P.expanded.has(t.key)?P.expanded.delete(t.key):P.expanded.add(t.key),G()};if(r.addEventListener("click",u),M.appendChild(r),P.expanded.has(t.key)){let e=document.createElement("div");for(let n of(e.className=`${b}-group-children`,t.items))e.appendChild(q(n,!0));M.appendChild(e)}}}function T(){u.textContent=P.newestFirst?"↓":"↑",u.title=P.newestFirst?"Newest first":"Oldest first"}function J(){if(!_){z=!0;return}r.style.display="flex",i.style.display="none";let t=e.all();O=t.length>0?t[t.length-1].id:0,a.style.display="none",G()}function R(){if(!_){z=!1;return}r.style.display="none",i.style.display="flex"}s.addEventListener("input",()=>{o&&clearTimeout(o),o=setTimeout(()=>{P.filterQuery=s.value,G()},150)}),f.addEventListener("click",()=>{P.expanded.clear(),e.clear()}),c.addEventListener("click",()=>{let t=P.filterQuery.trim().toLowerCase();m(e.serialize(e.all().filter(e=>g(e)&&(!t||y(e,t)))))}),u.addEventListener("click",()=>{P.newestFirst=!P.newestFirst,T(),G()}),T(),S.addEventListener("click",R);let F="vk-bridge-log-fab-pos",H=!1,D=0,j=0;function U(e,t){let n,o,r,a=(n=i.offsetWidth||44,o=i.offsetHeight||44,r=Math.max(0,window.innerWidth-n),{left:Math.min(Math.max(0,e),r),top:Math.min(Math.max(0,t),Math.max(0,window.innerHeight-o))});i.style.setProperty("left",`${a.left}px`,"important"),i.style.setProperty("top",`${a.top}px`,"important"),i.style.setProperty("right","auto","important"),i.style.setProperty("bottom","auto","important")}w(i,{threshold:5,onStart(e){let t=i.getBoundingClientRect();D=e.clientX-t.left,j=e.clientY-t.top},onMove(e){U(e.clientX-D,e.clientY-j)},onEnd(e){if(!e)return;H=!0;let t=i.getBoundingClientRect();try{localStorage.setItem(F,JSON.stringify({left:t.left,top:t.top}))}catch{}}}),i.addEventListener("click",()=>{if(H){H=!1;return}J()}),function(){try{let e=localStorage.getItem(F);if(!e)return;let t=JSON.parse(e);if("number"!=typeof t.left||"number"!=typeof t.top)return;U(t.left,t.top)}catch{}}();let Q=0,X=0;w(d,{onStart(e){let t=e.target;if(t===s||t?.closest("button"))return!1;let n=r.getBoundingClientRect();Q=window.innerWidth-n.right,X=window.innerHeight-n.bottom},onMove(e,t,n){let o=Math.max(0,Q-t),i=Math.max(0,X-n);r.style.right=`${o}px`,r.style.bottom=`${i}px`}});let Y=e.onChange(function(){n||(n=setTimeout(()=>{n=void 0,G()},50))});return G(),!function(e,t){if(t.body)return e();let n=Date.now(),o=!1,r=()=>{if(!o){if(t.body){o=!0,e();return}if(Date.now()-n>5e3){o=!0;return}setTimeout(r,50)}};"loading"===t.readyState&&t.addEventListener("DOMContentLoaded",r,{once:!0}),r()}(function(){!_&&!B&&document.body&&(_=!0,document.body.appendChild(r),document.body.appendChild(i),z&&J())},document),{show(){J()},hide(){R()},destroy(){B=!0,Y(),r.remove(),i.remove()}}}(n,(t,n)=>{Promise.resolve(e.send(t,n)).catch(()=>{})})}catch{o=null}"u">typeof window&&(window.__vkBridgeLog={list:()=>n.all(),filter:e=>n.filter(e),clear(){n.clear()},copy(e){let t=n.getById(e);if(!t)return null;let o=n.serialize([t]);return m(o),o},export(e){let t=e?n.filter(e):n.all(),o=n.serialize(t);return m(o),o},show(){o?.show()},hide(){o?.hide()}})}(e,r)}(S),window.vkBridge=window.vkConnect=S;var A=window;for(var $ in t)A[$]=t[$];t.__esModule&&Object.defineProperty(A,"__esModule",{value:!0})})();
 
-</script><title>Расчисти склад</title>
+</script>
+<link rel="icon" href="data:,">
+<script>
+// VK must receive the startup event even if the game script fails to load.
+(function(bridge){
+ var page=document.documentElement
+ page.setAttribute('data-build','1.0.4')
+ if(!bridge){page.setAttribute('data-vk','unavailable');return}
+ if(window.parent===window && !bridge.isWebView() && !window.ReactNativeWebView &&
+    !/(?:^|[?&])vk_app_id=/.test(location.search))return
+ page.setAttribute('data-vk','pending')
+ function failed(){page.setAttribute('data-vk','failed')}
+ try{
+  bridge.send('VKWebAppInit').then(function(){
+   page.setAttribute('data-vk','ready')
+  },failed)
+ }catch(e){failed()}
+})(window.vkBridge)
+</script>
+<title>Расчисти склад</title>
 <style>
 *{box-sizing:border-box}body{margin:0;background:#102238 radial-gradient(ellipse at top,#234667,transparent 80%);color:#fff;font:16px system-ui;min-height:100svh;display:grid;place-items:center;overflow-x:hidden}
 main{width:min(94vw,540px, max(320px,100svh - 265px));padding:14px 0;text-align:center}
@@ -174,7 +193,20 @@ body{position:fixed;inset:0;place-content:center}
 #rescue button{width:100%;margin-top:6px}
 #rescueAction{background:#ffbf54;color:#302410}
 #rescue small{display:block;color:#bed6ed;font-size:14px;margin-bottom:8px}
+#startup{position:fixed;inset:0;background:#102238;z-index:100;display:grid;place-content:center;text-align:center;padding:20px}
+#startup b{font-size:24px;color:#ffbf54}
+#startup p{max-width:320px;line-height:1.45}
+#startup button{padding:0 12px}
 </style></head><body>
+<div id="startup" role="status"><b>Расчисти склад</b><p>Загружаем коробки…</p><button hidden onclick="location.reload()">Попробовать снова</button></div>
+<script>
+setTimeout(function(){
+ var box=document.getElementById('startup')
+ if(!box)return
+ box.querySelector('p').textContent='Страница открылась, но игра не запустилась. Попробуй обновить страницу или открыть игру в Chrome.'
+ box.querySelector('button').hidden=false
+},6000)
+</script>
 <main><header><h1>Расчисти <b>склад</b></h1><span id="stars"></span><button id="sound">Звук вкл</button></header>
 <nav id="tabs"><button id="sort">Сортировка</button><button id="ship">Доставка</button></nav>
 <section><select id="level" aria-label="Склад"></select><span id="left"></span></section>
@@ -195,7 +227,7 @@ const $=id=>document.getElementById(id), total=16, dirs=[[1,0],[0,1],[-1,0],[0,-
 let stage=1,n,board,historyStack,ctx,audioOn=true
 function beep(freq){
  if(paused||!audioOn||!window.AudioContext)return
- ctx??=new AudioContext()
+ if(!ctx)ctx=new AudioContext()
  const a=ctx.createOscillator(),v=ctx.createGain()
  a.frequency.value=freq;v.gain.value=.065;v.gain.exponentialRampToValueAtTime(.001,ctx.currentTime+.14)
  a.connect(v).connect(ctx.destination);a.start();a.stop(ctx.currentTime+.15)
@@ -231,7 +263,7 @@ const key=()=> 'warehouse.v1.'+mode+'.'+stage
 function restore(reset){
  const stored=saves[mode][stage]
  let entry=stored
- try{entry??=JSON.parse(localStorage.getItem(key()))}catch{}
+ try{if(entry==null)entry=JSON.parse(localStorage.getItem(key()))}catch{}
  if(reset||!entry||!Array.isArray(entry.moves))entry={moves:[]}
  assists=entry.assists||0;undos=entry.undos||0
  for(const i of entry.moves){
@@ -281,7 +313,7 @@ function start(m,s,reset=false){
  $('sort').className=m?'':'on';$('ship').className=m?'on':''
  $('level').value=s
  $('grid').style.gridTemplateColumns='repeat('+n+',1fr)'
- $('grid').replaceChildren()
+ $('grid').textContent=''
  board.forEach((v,i)=>{let cell=document.createElement('div');cell.className='cell';$('grid').append(cell);if(v>=0)draw(i)})
  update()
 }
@@ -461,14 +493,14 @@ async function move(i){
  historyStack.push({i,state});state=step(state,i);board[i]=-1
  b.disabled=true;b.style.cssText='pointer-events:none;opacity:1;z-index:1'
  b.animate([{transform:'none'},{transform:'translate('+x*780+'%,'+y*780+'%)'}],300).onfinish=()=>b.remove()
- beep(state.lost?130:state.buf.length<=historyStack.at(-1).state.buf.length?720:420);update()
+ beep(state.lost?130:state.buf.length<=historyStack[historyStack.length-1].state.buf.length?720:420);update()
 }
 function rewind(count){
  clearHint()
  while(count--){
   const h=historyStack.pop()
   state=h.state;board[h.i]=L.a[h.i];undos++
-  $('grid').children[h.i].replaceChildren();draw(h.i)
+  $('grid').children[h.i].textContent='';draw(h.i)
  }
 }
 function undo(){
@@ -556,11 +588,13 @@ audioOn=!read('mute')
 if(!audioOn)$('sound').textContent='Звук выкл'
 selectMode(read('dockMode') || (!read("dock0")?1:0))
 
-if(window.vkBridge&&(window.parent!==window||vkBridge.isWebView?.()||new URLSearchParams(location.search).has('vk_app_id'))){
- vkBridge.subscribe(({detail})=>{
+document.getElementById('startup').remove()
+if(window.vkBridge){
+ window.vkBridge.subscribe(function(event){
+  const detail=event.detail
+  if(!detail)return
   if(detail.type==='VKWebAppViewHide')pause(true)
   if(detail.type==='VKWebAppViewRestore')pause(document.hidden)
  })
- vkBridge.send('VKWebAppInit').catch(()=>console.warn('VK Bridge unavailable'))
 }
 </script></body></html>
